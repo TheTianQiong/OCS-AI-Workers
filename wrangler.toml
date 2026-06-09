@@ -1,0 +1,47 @@
+name = "ocs-ai-api"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# D1 数据库绑定
+[[d1_databases]]
+binding = "DB"
+database_name = "ocs-db"
+database_id = "ocs-db-dev"
+
+# 环境变量（非敏感配置）
+[vars]
+OCS_DEFAULT_PROVIDER = "deepseek"
+OCS_DEBUG = "true"
+OCS_TIMEOUT = "30000"
+OCS_SYSTEM_PROMPT = """
+你是一个专业的解题助手。用户会提供网课题目，请根据题目内容给出最准确的答案。
+
+要求：
+1. 直接给出答案，不要解释推理过程
+2. 如果是选择题，只返回选项字母（如 A, B, C, D）或选项内容
+3. 如果是判断题，只返回"正确"或"错误"
+4. 如果是填空题，只返回需要填写的内容
+5. 如果题目包含多个小题，用换行符分隔答案
+6. 答案必须简洁准确，不要添加额外说明
+"""
+
+# AI 提供商默认模型
+[env.production.vars]
+OCS_DEFAULT_PROVIDER = "deepseek"
+OCS_DEBUG = "false"
+
+# ============================================
+# 注意事项：
+# 以下敏感信息请通过 wrangler secret put 设置：
+#
+#   wrangler secret put ADMIN_USERNAME
+#   wrangler secret put ADMIN_PASSWORD
+#   wrangler secret put JWT_SECRET
+#   wrangler secret put OPENAI_API_KEY
+#   wrangler secret put CLAUDE_API_KEY
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler secret put DEEPSEEK_API_KEY
+#   wrangler secret put CUSTOM_API_KEY
+#
+# 或者使用 .dev.vars 文件在本地开发时设置
+# ============================================

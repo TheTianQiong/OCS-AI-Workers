@@ -1,0 +1,28 @@
+{
+  "name": "ocs-ai-workers",
+  "version": "2.0.0",
+  "description": "OCS AI 解题接口 - Cloudflare Workers 版本",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute ocs-db --file=./migrations/0001_init.sql",
+    "db:reset": "wrangler d1 execute ocs-db --command='DROP TABLE IF EXISTS traffic_logs; DROP TABLE IF EXISTS questions; DROP TABLE IF EXISTS api_keys;'"
+  },
+  "dependencies": {
+    "hono": "^4.6.20",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250603.0",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.14.4"
+  },
+  "keywords": [
+    "OCS",
+    "AI",
+    "Cloudflare Workers"
+  ],
+  "author": "",
+  "license": "MIT"
+}

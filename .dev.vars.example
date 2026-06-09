@@ -1,0 +1,23 @@
+# ============================================================
+# 本地开发环境变量模板
+# 复制为 .dev.vars 并填入实际值
+# ============================================================
+
+# 管理员账号
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your-admin-password-here
+
+# JWT 密钥（请使用随机字符串）
+JWT_SECRET=your-random-jwt-secret-change-this
+
+# AI 提供商 API Keys（按需配置）
+DEEPSEEK_API_KEY=sk-your-deepseek-key
+# OPENAI_API_KEY=sk-your-openai-key
+# CLAUDE_API_KEY=sk-ant-your-claude-key
+# GEMINI_API_KEY=your-gemini-key
+
+# 提供商开关
+DEEPSEEK_ENABLED=true
+# OPENAI_ENABLED=false
+# CLAUDE_ENABLED=false
+# GEMINI_ENABLED=false
