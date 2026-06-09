@@ -5,6 +5,7 @@
 import { Hono } from "hono";
 import type { Env } from "./types";
 import { ensureDatabase } from "./services/db-init";
+import { apiKeyAuth } from "./middleware/auth";
 
 import publicRoutes from "./routes/public";
 import apiRoutes from "./routes/api";
@@ -19,6 +20,12 @@ app.use("*", async (c, next) => {
   await ensureDatabase(c.env);
   await next();
 });
+
+// 对做题和存档路径施加 API Key 认证（在父层级施加，避免子路由的 "*" 污染其他路由）
+app.use("/search", apiKeyAuth());
+app.use("/search/batch", apiKeyAuth());
+app.use("/archive/*", apiKeyAuth());
+app.use("/archive", apiKeyAuth());
 
 // 注册路由
 app.route("/", publicRoutes);

@@ -1,11 +1,10 @@
 // ============================================================
 // 做题 API 路由：/search, /search/batch, /archive
-// 需要 API Key 认证
+// API Key 认证在 index.ts 中通过路径中间件施加
 // ============================================================
 
 import { Hono } from "hono";
 import type { Env, ApiKeyRecord } from "../types";
-import { apiKeyAuth } from "../middleware/auth";
 import { askAI } from "../services/ai";
 import {
   saveQuestion,
@@ -16,9 +15,6 @@ import {
 import { isDebug } from "../config";
 
 const app = new Hono<{ Bindings: Env }>();
-
-// 所有路由都需要 API Key 认证
-app.use("*", apiKeyAuth());
 
 /**
  * ALL /search - 单题解答（兼容 OCS AnswererWrapper 格式）
@@ -179,7 +175,7 @@ app.get("/archive/stats", async (c) => {
  */
 app.get("/archive/:id", async (c) => {
   try {
-    const id = parseInt(c.req.param("id"), 10);
+    const id = parseInt(c.req.param("id") || "", 10);
     if (isNaN(id)) {
       return c.json({ code: 0, msg: "无效的 ID" });
     }
