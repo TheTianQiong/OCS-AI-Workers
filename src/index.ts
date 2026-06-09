@@ -4,6 +4,7 @@
 
 import { Hono } from "hono";
 import type { Env } from "./types";
+import { ensureDatabase } from "./services/db-init";
 
 import publicRoutes from "./routes/public";
 import apiRoutes from "./routes/api";
@@ -12,6 +13,12 @@ import dashboardRoutes from "./routes/dashboard";
 
 // 创建 Hono 应用
 const app = new Hono<{ Bindings: Env }>();
+
+// 自动初始化数据库表（冷启动时执行，利用全局变量去重）
+app.use("*", async (c, next) => {
+  await ensureDatabase(c.env);
+  await next();
+});
 
 // 注册路由
 app.route("/", publicRoutes);
